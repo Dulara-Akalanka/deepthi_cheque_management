@@ -3,8 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\BankDetail;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +17,28 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Create demo user
+        User::create([
+            'name' => 'Admin User',
+            'email' => 'admin@example.com',
+            'password' => Hash::make('password'),
+        ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Create sample banks
+        BankDetail::create([
+            'bank_name' => 'State Bank of India',
+            'status' => 'active',
+        ]);
+
+        BankDetail::create([
+            'bank_name' => 'ICICI Bank',
+            'status' => 'active',
+        ]);
+
+        BankDetail::create([
+            'bank_name' => 'HDFC Bank',
+            'status' => 'active',
         ]);
     }
 }
+
