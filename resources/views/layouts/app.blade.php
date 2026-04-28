@@ -91,6 +91,8 @@
             margin-top: 56px;
             padding: 2rem;
             min-height: 100vh;
+            flex: 1;
+            min-width: 0;
         }
 
         .content-header {
