@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BankDetail;
+use App\Models\CompanyDetail;
 use Illuminate\Http\Request;
 
 class BankController extends Controller
@@ -13,7 +14,12 @@ class BankController extends Controller
     public function index()
     {
         $banks = BankDetail::all();
-        return view('bank.index', ['banks' => $banks]);
+        $companies = CompanyDetail::orderBy('company_name')->get();
+
+        return view('bank.index', [
+            'banks' => $banks,
+            'companies' => $companies,
+        ]);
     }
 
     /**
