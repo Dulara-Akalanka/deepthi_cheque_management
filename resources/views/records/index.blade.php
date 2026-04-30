@@ -3,9 +3,6 @@
 @section('title', 'Records')
 
 @section('content')
-<div class="content-header">
-    <h2><i class="fas fa-table"></i> Records</h2>
-</div>
 
 <!-- Filter Section -->
 <div class="card mb-4">
@@ -65,6 +62,14 @@
                         <option value="settled" @if(request('settle_status') == 'settled') selected @endif>Settled</option>
                     </select>
                 </div>
+                <div class="col-md-3 mt-5">
+                     <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-search"></i> Apply Filters
+                </button>
+                <a href="{{ route('records.index') }}" class="btn btn-secondary">
+                    <i class="fas fa-redo"></i> Reset
+                </a>
+                </div>
             @else
                 <!-- Deposit Filters -->
                 <div class="col-md-3">
@@ -87,15 +92,6 @@
                     <input type="number" class="form-control" name="amount_to" placeholder="Max amount" step="0.01" value="{{ request('amount_to') }}">
                 </div>
             @endif
-
-            <div class="col-md-12">
-                <button type="submit" class="btn btn-primary">
-                    <i class="fas fa-search"></i> Apply Filters
-                </button>
-                <a href="{{ route('records.index') }}" class="btn btn-secondary">
-                    <i class="fas fa-redo"></i> Reset
-                </a>
-            </div>
         </form>
     </div>
 </div>
@@ -121,14 +117,10 @@
                                 <th>Amount</th>
                                 <th>Cheque No.</th>
                                 <th>Status</th>
-                                <th>Created On</th>
-                                <th>Updated On</th>
                             @else
                                 <th>ID</th>
                                 <th>Deposit Date</th>
                                 <th>Amount</th>
-                                <th>Created On</th>
-                                <th>Updated On</th>
                             @endif
                         </tr>
                     </thead>
@@ -140,7 +132,7 @@
                                     <td>{{ $cheque->bank->bank_name }}</td>
                                     <td>{{ $cheque->date->format('d-M-Y') }}</td>
                                     <td>{{ $cheque->company_name }}</td>
-                                    <td>₹{{ number_format($cheque->amount, 2) }}</td>
+                                    <td>Rs. {{ number_format($cheque->amount, 2) }}</td>
                                     <td>{{ $cheque->cheque_no }}</td>
                                     <td>
                                         @if($cheque->cheque_settle)
@@ -149,8 +141,6 @@
                                             <span class="badge bg-danger">Unsettled</span>
                                         @endif
                                     </td>
-                                    <td>{{ $cheque->created_at->format('d-M-Y H:i') }}</td>
-                                    <td>{{ $cheque->updated_at->format('d-M-Y H:i') }}</td>
                                 </tr>
                             @endforeach
                         @else
@@ -158,9 +148,7 @@
                                 <tr>
                                     <td><strong>{{ $deposit->id }}</strong></td>
                                     <td>{{ $deposit->deposit_date->format('d-M-Y') }}</td>
-                                    <td>₹{{ number_format($deposit->deposit_amount, 2) }}</td>
-                                    <td>{{ $deposit->created_at->format('d-M-Y H:i') }}</td>
-                                    <td>{{ $deposit->updated_at->format('d-M-Y H:i') }}</td>
+                                    <td>Rs. {{ number_format($deposit->deposit_amount, 2) }}</td>
                                 </tr>
                             @endforeach
                         @endif

@@ -67,9 +67,6 @@
 @endsection
 
 @section('content')
-<div class="content-header">
-    <h2><i class="fas fa-calendar"></i> Cheque Calendar</h2>
-</div>
 
 <!-- Calendar -->
 <div class="card">

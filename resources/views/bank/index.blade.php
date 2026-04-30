@@ -3,17 +3,14 @@
 @section('title', 'Bank Management')
 
 @section('content')
-<div class="content-header">
-    <h2><i class="fas fa-university"></i> Bank Management</h2>
-    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addBankModal">
-        <i class="fas fa-plus"></i> Add New Bank
-    </button>
-</div>
 
 <!-- Banks Table -->
 <div class="card">
     <div class="card-header">
         <i class="fas fa-list"></i> All Banks
+         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addBankModal">
+        <i class="fas fa-plus"></i> 
+    </button>
     </div>
     <div class="card-body">
         @if(count($banks) > 0)
@@ -23,9 +20,6 @@
                         <tr>
                             <th>ID</th>
                             <th>Bank Name</th>
-                            <th>Status</th>
-                            <th>Created On</th>
-                            <th>Updated On</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -34,15 +28,6 @@
                             <tr>
                                 <td><strong>{{ $bank->id }}</strong></td>
                                 <td>{{ $bank->bank_name }}</td>
-                                <td>
-                                    @if($bank->status == 'active')
-                                        <span class="badge bg-success">Active</span>
-                                    @else
-                                        <span class="badge bg-secondary">Inactive</span>
-                                    @endif
-                                </td>
-                                <td>{{ $bank->created_at->format('d-M-Y H:i') }}</td>
-                                <td>{{ $bank->updated_at->format('d-M-Y H:i') }}</td>
                                 <td>
                                     <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#editBankModal{{ $bank->id }}">
                                         <i class="fas fa-edit"></i> Edit

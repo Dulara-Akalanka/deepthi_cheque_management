@@ -125,8 +125,8 @@
     <div class="login-container">
         <div class="login-header">
             <h1><i class="fas fa-receipt"></i></h1>
-            <h1>Cheque Management</h1>
-            <p>Welcome Back</p>
+            <h1>Deepthi Supermarket</h1>
+            <p>Cheque Management</p>
         </div>
 
         <div class="login-body">
