@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Cheque Management System')</title>
+    <title>@yield('title', 'Deepthi Supermarket')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
@@ -234,7 +234,7 @@
     <nav class="navbar navbar-dark navbar-expand-lg">
         <div class="container-fluid">
             <a class="navbar-brand" href="{{ route('dashboard') }}">
-                <i class="fas fa-receipt"></i> Cheque Management
+                <i class="fas fa-receipt"></i> Deepthi Supermarket - Cheque Management
             </a>
             <div class="navbar-text">
                 <span class="me-3">{{ auth()->user()->name ?? 'Guest' }}</span>
@@ -256,7 +256,7 @@
                     <i class="fas fa-home"></i> Dashboard
                 </a>
                 <a class="nav-link {{ request()->routeIs('bank.index') ? 'active' : '' }}" href="{{ route('bank.index') }}">
-                    <i class="fas fa-university"></i> Bank Management
+                    <i class="fas fa-university"></i> Master Data
                 </a>
                 <a class="nav-link {{ request()->routeIs('cheque.calendar') ? 'active' : '' }}" href="{{ route('cheque.calendar') }}">
                     <i class="fas fa-calendar"></i> Cheque Calendar

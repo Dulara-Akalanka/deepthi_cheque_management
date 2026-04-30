@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ChequeDetail;
-use App\Models\DepositDetail;
+// use App\Models\DepositDetail;
 use Illuminate\Http\Request;
 
 class RecordsController extends Controller
@@ -15,13 +15,14 @@ class RecordsController extends Controller
     {
         $recordType = $request->query('type', 'cheque');
 
-        if ($recordType === 'deposit') {
-            $records = $this->getFilteredDeposits($request);
-            $columns = ['id', 'deposit_date', 'deposit_amount', 'created_on', 'updated_on'];
-        } else {
+        // COMMENTED OUT - Deposits feature disabled
+        // if ($recordType === 'deposit') {
+        //     $records = $this->getFilteredDeposits($request);
+        //     $columns = ['id', 'deposit_date', 'deposit_amount', 'created_on', 'updated_on'];
+        // } else {
             $records = $this->getFilteredCheques($request);
             $columns = ['id', 'bank_id', 'date', 'company_name', 'amount', 'cheque_no', 'cheque_settle', 'created_on', 'updated_on'];
-        }
+        // }
 
         return view('records.index', [
             'records' => $records,
@@ -65,29 +66,30 @@ class RecordsController extends Controller
         return $query->paginate(25);
     }
 
-    /**
-     * Get filtered deposits.
-     */
-    private function getFilteredDeposits(Request $request)
-    {
-        $query = DepositDetail::query();
-
-        if ($request->filled('date_from')) {
-            $query->whereDate('deposit_date', '>=', $request->query('date_from'));
-        }
-
-        if ($request->filled('date_to')) {
-            $query->whereDate('deposit_date', '<=', $request->query('date_to'));
-        }
-
-        if ($request->filled('amount_from')) {
-            $query->where('deposit_amount', '>=', $request->query('amount_from'));
-        }
-
-        if ($request->filled('amount_to')) {
-            $query->where('deposit_amount', '<=', $request->query('amount_to'));
-        }
-
-        return $query->paginate(25);
-    }
+    // COMMENTED OUT - Deposits feature disabled
+    // /**
+    //  * Get filtered deposits.
+    //  */
+    // private function getFilteredDeposits(Request $request)
+    // {
+    //     $query = DepositDetail::query();
+    //
+    //     if ($request->filled('date_from')) {
+    //         $query->whereDate('deposit_date', '>=', $request->query('date_from'));
+    //     }
+    //
+    //     if ($request->filled('date_to')) {
+    //         $query->whereDate('deposit_date', '<=', $request->query('date_to'));
+    //     }
+    //
+    //     if ($request->filled('amount_from')) {
+    //         $query->where('deposit_amount', '>=', $request->query('amount_from'));
+    //     }
+    //
+    //     if ($request->filled('amount_to')) {
+    //         $query->where('deposit_amount', '<=', $request->query('amount_to'));
+    //     }
+    //
+    //     return $query->paginate(25);
+    // }
 }
